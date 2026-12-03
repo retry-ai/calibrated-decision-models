@@ -19,6 +19,8 @@ What is here:
 - `data/stats/`, `data/manifests/` — every number the paper cites
 - `paper/` — the template, the rendered Markdown and the PDF
 
+Release v1.0.0 is archived on Zenodo: https://doi.org/10.5281/zenodo.24789721.
+
 See `DATA_AVAILABILITY.md` for what is and is not included, and
 `LICENSING.md` for licenses.
 

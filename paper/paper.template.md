@@ -885,6 +885,14 @@ registry snapshot date and the generator, auditor and paraphraser model
 versions; regenerated text will differ in wording, which is why the
 held-out split is frozen as a hashed benchmark.
 
+**Artifact availability.** The pipeline, training, evaluation, harness
+and serving code, the frozen benchmarks v1 and v2, and the statistics
+and manifests behind every number in this paper are public at
+https://github.com/retry-ai/calibrated-decision-models; release v1.0.0
+is archived at https://doi.org/10.5281/zenodo.24789721. The raw register
+pull, generation logs, organization worlds, full scenario and training
+sets, and model weights are not released.
+
 ## References
 
 1. TypeSafe. *Introducing System One Models & Jev.* 15 September 2026. https://typesafe.ai/blog/introducing-system-one-models-and-jev (accessed 3 December 2026)

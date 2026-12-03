@@ -1,4 +1,4 @@
-<!-- RENDERED 2026-12-03T16:20:34.900Z — do not edit; edit paper.template.md -->
+<!-- RENDERED 2026-12-03T16:28:02.285Z — do not edit; edit paper.template.md -->
 
 # Distribution-Target Supervision for Calibrated Small Decision Models
 
@@ -873,6 +873,14 @@ bounded by two moving externalities, both pinned in manifests: the
 registry snapshot date and the generator, auditor and paraphraser model
 versions; regenerated text will differ in wording, which is why the
 held-out split is frozen as a hashed benchmark.
+
+**Artifact availability.** The pipeline, training, evaluation, harness
+and serving code, the frozen benchmarks v1 and v2, and the statistics
+and manifests behind every number in this paper are public at
+https://github.com/retry-ai/calibrated-decision-models; release v1.0.0
+is archived at https://doi.org/10.5281/zenodo.24789721. The raw register
+pull, generation logs, organization worlds, full scenario and training
+sets, and model weights are not released.
 
 ## References
 

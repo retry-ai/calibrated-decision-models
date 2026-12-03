@@ -3,6 +3,8 @@ message: "If you use these reproducibility artifacts, please cite the accompanyi
 title: "Distribution-Target Supervision for Calibrated Small Decision Models: Reproducibility Artifacts"
 type: software
 version: "1.0.0"
+date-released: "2026-12-03"
+doi: "10.5281/zenodo.24789721"
 abstract: "Pipeline, training and evaluation code, frozen benchmarks, statistics and manifests for a study of small decision models distilled against designed target distributions, with a paper rendered from the pipeline's outputs."
 authors:
   - family-names: "Sipilä"
@@ -10,6 +12,7 @@ authors:
     affiliation: "Retry AI Studio, Dubai, United Arab Emirates"
     orcid: "https://orcid.org/0000-0002-5912-840X"
 repository-code: "https://github.com/retry-ai/calibrated-decision-models"
+repository-artifact: "https://doi.org/10.5281/zenodo.24789721"
 url: "https://github.com/retry-ai/calibrated-decision-models"
 keywords:
   - "small language models"

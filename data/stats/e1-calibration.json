@@ -1,0 +1,82 @@
+{
+  "experiment": "E1-calibration",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "runs/qwen15b-full",
+  "data": "../data/training/soft.full.test.jsonl",
+  "dataSha256": "602efbb868143df51bdc1ad17dd1de425ba00a2f453d55212382e2579ce686ad",
+  "records": 959,
+  "temperature": 1.0883,
+  "raw": {
+    "byClass": {
+      "clear": {
+        "n": 552,
+        "meanConfidence": 0.938,
+        "accuracy": 0.9873,
+        "meanDeferMass": 0.0444,
+        "meanKlToTarget": 0.0935
+      },
+      "underspecified": {
+        "n": 112,
+        "meanConfidence": 0.6621,
+        "accuracy": 0.9911,
+        "meanDeferMass": 0.2411,
+        "meanKlToTarget": 0.4627
+      },
+      "out_of_scope": {
+        "n": 103,
+        "meanConfidence": 0.9945,
+        "accuracy": 0.9903,
+        "meanDeferMass": 0.9896,
+        "meanKlToTarget": 0.0169
+      },
+      "ambiguous": {
+        "n": 192,
+        "meanConfidence": 0.4523,
+        "accuracy": 0.7865,
+        "meanDeferMass": 0.1062,
+        "meanKlToTarget": 1.0341
+      }
+    },
+    "meanKlToTarget": 0.3167,
+    "eceClear": 0.0493,
+    "ece": 0.1337
+  },
+  "temperatureScaled": {
+    "byClass": {
+      "clear": {
+        "n": 552,
+        "meanConfidence": 0.9297,
+        "accuracy": 0.9873,
+        "meanDeferMass": 0.049,
+        "meanKlToTarget": 0.1022
+      },
+      "underspecified": {
+        "n": 112,
+        "meanConfidence": 0.6427,
+        "accuracy": 0.9911,
+        "meanDeferMass": 0.2475,
+        "meanKlToTarget": 0.4368
+      },
+      "out_of_scope": {
+        "n": 103,
+        "meanConfidence": 0.9926,
+        "accuracy": 0.9903,
+        "meanDeferMass": 0.988,
+        "meanKlToTarget": 0.018
+      },
+      "ambiguous": {
+        "n": 192,
+        "meanConfidence": 0.431,
+        "accuracy": 0.7865,
+        "meanDeferMass": 0.1101,
+        "meanKlToTarget": 1.0088
+      }
+    },
+    "meanKlToTarget": 0.3137,
+    "eceClear": 0.0576,
+    "ece": 0.1451
+  },
+  "confidenceLadderHolds": true,
+  "durationSec": 46.1,
+  "generatedAt": "2026-09-22T13:29:42Z"
+}

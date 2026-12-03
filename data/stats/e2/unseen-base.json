@@ -1,0 +1,52 @@
+{
+  "experiment": "E1-calibration",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": null,
+  "shape": "choose",
+  "head": "decoder-letters",
+  "data": "../data/training/soft.fullv2-e2.unseen.jsonl",
+  "dataSha256": "272fa32fc46c19ffc3fd01b4aa0822b8505696a05b0d28e246d6aad1c09aa393",
+  "benchmark": null,
+  "records": 1295,
+  "shuffleSeed": 7,
+  "temperature": 1.0,
+  "raw": {
+    "byClass": {
+      "clear": {
+        "n": 431,
+        "meanConfidence": 0.9511,
+        "accuracy": 0.9397,
+        "meanDeferMass": 0.0469,
+        "meanKlToTarget": 0.238
+      },
+      "out_of_scope": {
+        "n": 108,
+        "meanConfidence": 0.8037,
+        "accuracy": 0.7037,
+        "meanDeferMass": 0.6621,
+        "meanKlToTarget": 0.738
+      },
+      "underspecified": {
+        "n": 216,
+        "meanConfidence": 0.8788,
+        "accuracy": 0.9444,
+        "meanDeferMass": 0.1589,
+        "meanKlToTarget": 2.071
+      },
+      "ambiguous": {
+        "n": 540,
+        "meanConfidence": 0.7897,
+        "accuracy": 0.5037,
+        "meanDeferMass": 0.313,
+        "meanKlToTarget": 2.9027
+      }
+    },
+    "meanKlToTarget": 1.6966,
+    "eceClear": 0.0242,
+    "ece": 0.1238
+  },
+  "temperatureScaled": null,
+  "confidenceLadderHolds": true,
+  "durationSec": 28.4,
+  "generatedAt": "2026-09-24T09:11:39Z"
+}

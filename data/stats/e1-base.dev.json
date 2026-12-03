@@ -1,0 +1,48 @@
+{
+  "experiment": "E1-calibration",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": null,
+  "data": "..\\data\\training\\soft.dev.test.jsonl",
+  "dataSha256": "4c199c631110bff51dbb8c88b617a2a016514f279cd6e1824277b7ba81f3d895",
+  "records": 60,
+  "temperature": 1.0,
+  "raw": {
+    "byClass": {
+      "clear": {
+        "n": 30,
+        "meanConfidence": 0.8962,
+        "accuracy": 0.9,
+        "meanDeferMass": 0.0834,
+        "meanKlToTarget": 0.412
+      },
+      "ambiguous": {
+        "n": 18,
+        "meanConfidence": 0.7703,
+        "accuracy": 0.5556,
+        "meanDeferMass": 0.2849,
+        "meanKlToTarget": 2.8289
+      },
+      "out_of_scope": {
+        "n": 6,
+        "meanConfidence": 0.8438,
+        "accuracy": 0.5,
+        "meanDeferMass": 0.4764,
+        "meanKlToTarget": 1.5324
+      },
+      "underspecified": {
+        "n": 6,
+        "meanConfidence": 0.8995,
+        "accuracy": 0.8333,
+        "meanDeferMass": 0.0189,
+        "meanKlToTarget": 2.8281
+      }
+    },
+    "meanKlToTarget": 1.4907,
+    "eceClear": 0.1012,
+    "ece": 0.1736
+  },
+  "temperatureScaled": null,
+  "confidenceLadderHolds": false,
+  "durationSec": 1.6,
+  "generatedAt": "2026-09-19T13:22:12Z"
+}

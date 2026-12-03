@@ -1,0 +1,35 @@
+{
+  "stage": "05-audit-scenarios",
+  "dataset": "dev",
+  "auditor": "google/gemma-4-26b-a4b-qat",
+  "total": 500,
+  "auditedThisRun": 500,
+  "failedThisRun": 0,
+  "retriesThisRun": 0,
+  "overallAgreement": 0.876,
+  "agreementByClass": {
+    "clear": {
+      "total": 250,
+      "agree": 242,
+      "rate": 0.968
+    },
+    "ambiguous": {
+      "total": 150,
+      "agree": 143,
+      "rate": 0.953
+    },
+    "out_of_scope": {
+      "total": 50,
+      "agree": 49,
+      "rate": 0.98
+    },
+    "underspecified": {
+      "total": 50,
+      "agree": 4,
+      "rate": 0.08
+    }
+  },
+  "disagreements": 62,
+  "generatedAt": "2026-09-19T11:34:54.401Z",
+  "durationMs": 1745257
+}

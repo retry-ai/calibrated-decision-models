@@ -1,0 +1,25 @@
+{
+  "stage": "04-gen-scenarios",
+  "dataset": "full",
+  "generator": "gemma-4-26b-a4b-qat",
+  "seed": 42,
+  "total": 4271,
+  "generatedThisRun": 4271,
+  "batchedThisRun": 495,
+  "batchCallsThisRun": 962,
+  "failedThisRun": 539,
+  "retriesThisRun": 3069,
+  "byClass": {
+    "clear": 2393,
+    "ambiguous": 965,
+    "out_of_scope": 432,
+    "underspecified": 481
+  },
+  "byLanguage": {
+    "en": 4271
+  },
+  "orgs": 481,
+  "meanMessageChars": 97.5,
+  "generatedAt": "2026-09-21T15:38:17.368Z",
+  "durationMs": 105722624
+}

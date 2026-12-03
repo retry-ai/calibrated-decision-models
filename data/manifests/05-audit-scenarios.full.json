@@ -1,0 +1,35 @@
+{
+  "stage": "05-audit-scenarios",
+  "dataset": "full",
+  "auditor": "qwen/qwen3.8-27b",
+  "total": 4271,
+  "auditedThisRun": 4271,
+  "failedThisRun": 0,
+  "retriesThisRun": 0,
+  "overallAgreement": 0.985,
+  "agreementByClass": {
+    "clear": {
+      "total": 2393,
+      "agree": 2368,
+      "rate": 0.99
+    },
+    "ambiguous": {
+      "total": 965,
+      "agree": 932,
+      "rate": 0.966
+    },
+    "out_of_scope": {
+      "total": 432,
+      "agree": 431,
+      "rate": 0.998
+    },
+    "underspecified": {
+      "total": 481,
+      "agree": 474,
+      "rate": 0.985
+    }
+  },
+  "disagreements": 66,
+  "generatedAt": "2026-09-21T22:17:26.749Z",
+  "durationMs": 6416492
+}

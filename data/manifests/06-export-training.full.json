@@ -1,0 +1,46 @@
+{
+  "stage": "06-export-training",
+  "dataset": "full",
+  "seed": 42,
+  "audited": true,
+  "totalScenarios": 4271,
+  "droppedBrokenClear": 25,
+  "exported": 4246,
+  "holdoutClasses": [
+    "68",
+    "47"
+  ],
+  "bySplit": {
+    "train": {
+      "records": 2928,
+      "orgs": 328,
+      "byClass": {
+        "clear": 1615,
+        "ambiguous": 692,
+        "out_of_scope": 293,
+        "underspecified": 328
+      }
+    },
+    "val": {
+      "records": 359,
+      "orgs": 41,
+      "byClass": {
+        "clear": 201,
+        "ambiguous": 81,
+        "out_of_scope": 36,
+        "underspecified": 41
+      }
+    },
+    "test": {
+      "records": 959,
+      "orgs": 112,
+      "byClass": {
+        "clear": 552,
+        "underspecified": 112,
+        "out_of_scope": 103,
+        "ambiguous": 192
+      }
+    }
+  },
+  "generatedAt": "2026-09-22T06:16:30.821Z"
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "06-export-training",
+  "dataset": "dev",
+  "seed": 42,
+  "audited": true,
+  "totalScenarios": 500,
+  "droppedBrokenClear": 8,
+  "exported": 492,
+  "holdoutClasses": [],
+  "bySplit": {
+    "train": {
+      "records": 370,
+      "orgs": 37,
+      "byClass": {
+        "clear": 185,
+        "ambiguous": 111,
+        "out_of_scope": 37,
+        "underspecified": 37
+      }
+    },
+    "val": {
+      "records": 62,
+      "orgs": 7,
+      "byClass": {
+        "clear": 27,
+        "out_of_scope": 7,
+        "ambiguous": 21,
+        "underspecified": 7
+      }
+    },
+    "test": {
+      "records": 60,
+      "orgs": 6,
+      "byClass": {
+        "clear": 30,
+        "ambiguous": 18,
+        "out_of_scope": 6,
+        "underspecified": 6
+      }
+    }
+  },
+  "generatedAt": "2026-09-19T11:39:21.790Z"
+}

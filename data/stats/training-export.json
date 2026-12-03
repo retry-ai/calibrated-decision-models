@@ -1,0 +1,72 @@
+{
+  "stage": "06-export-training",
+  "dataset": "fullv2",
+  "seed": 42,
+  "audited": true,
+  "totalScenarios": 5772,
+  "droppedBrokenClear": 10,
+  "exported": 5762,
+  "tag": "e2",
+  "holdoutClasses": [
+    "25",
+    "46",
+    "62",
+    "69",
+    "70",
+    "78"
+  ],
+  "holdoutSpec": "auto:6",
+  "holdoutMinOrgs": 5,
+  "holdoutOrgs": 108,
+  "holdoutByClass": {
+    "25": 6,
+    "46": 25,
+    "62": 24,
+    "69": 10,
+    "70": 38,
+    "78": 5
+  },
+  "bySplit": {
+    "train": {
+      "records": 3593,
+      "orgs": 300,
+      "byClass": {
+        "underspecified": 600,
+        "ambiguous": 1500,
+        "clear": 1193,
+        "out_of_scope": 300
+      }
+    },
+    "val": {
+      "records": 478,
+      "orgs": 40,
+      "byClass": {
+        "clear": 158,
+        "underspecified": 80,
+        "ambiguous": 200,
+        "out_of_scope": 40
+      }
+    },
+    "test": {
+      "records": 396,
+      "orgs": 33,
+      "byClass": {
+        "clear": 132,
+        "out_of_scope": 33,
+        "underspecified": 66,
+        "ambiguous": 165
+      }
+    },
+    "unseen": {
+      "records": 1295,
+      "orgs": 108,
+      "byClass": {
+        "clear": 431,
+        "out_of_scope": 108,
+        "underspecified": 216,
+        "ambiguous": 540
+      }
+    }
+  },
+  "generatedAt": "2026-09-24T07:22:56.064Z"
+}

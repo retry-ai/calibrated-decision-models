@@ -1,0 +1,61 @@
+{
+  "stage": "00b-pull-tol",
+  "sources": [
+    "Statistics Finland classification API (data.stat.fi) — CC BY 4.0, attribution: Statistics Finland",
+    "PRH open data (avoindata.prh.fi) — CC BY 4.0, attribution: Finnish Patent and Registration Office (PRH)"
+  ],
+  "snapshotDate": "2026-09-19",
+  "files": [
+    {
+      "file": "tol2008.en.json",
+      "bytes": 1887244,
+      "url": "https://data.stat.fi/api/classifications/v2/classifications/toimiala_1_20080101/classificationItems?content=data&meta=max&lang=en"
+    },
+    {
+      "file": "tol2025.en.json",
+      "bytes": 2578260,
+      "url": "https://data.stat.fi/api/classifications/v2/classifications/toimiala_1_20250101/classificationItems?content=data&meta=max&lang=en"
+    },
+    {
+      "file": "tol2008.fi.json",
+      "bytes": 3538766,
+      "url": "https://data.stat.fi/api/classifications/v2/classifications/toimiala_1_20080101/classificationItems?content=data&meta=max&lang=fi"
+    },
+    {
+      "file": "tol2025.fi.json",
+      "bytes": 2896656,
+      "url": "https://data.stat.fi/api/classifications/v2/classifications/toimiala_1_20250101/classificationItems?content=data&meta=max&lang=fi"
+    },
+    {
+      "file": "map-tol2002-tol2008.json",
+      "bytes": 5548156,
+      "url": "https://data.stat.fi/api/classifications/v2/correspondenceTables/toimiala_1_20020101%23toimiala_1_20080101/maps?content=data&meta=min&lang=en"
+    },
+    {
+      "file": "map-tol2008-tol2025.json",
+      "bytes": 5929331,
+      "url": "https://data.stat.fi/api/classifications/v2/correspondenceTables/toimiala_1_20080101%23toimiala_1_20250101/maps?content=data&meta=min&lang=en"
+    },
+    {
+      "file": "prh-toimi.tsv",
+      "bytes": 71803,
+      "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/description?code=TOIMI&lang=3"
+    },
+    {
+      "file": "prh-toimi2.tsv",
+      "bytes": 74253,
+      "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/description?code=TOIMI2&lang=3"
+    },
+    {
+      "file": "prh-toimi3.tsv",
+      "bytes": 86750,
+      "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/description?code=TOIMI3&lang=3"
+    },
+    {
+      "file": "prh-toimi4.tsv",
+      "bytes": 92072,
+      "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/description?code=TOIMI4&lang=3"
+    }
+  ],
+  "finishedAt": "2026-09-19T08:27:53.941Z"
+}

@@ -1,0 +1,23 @@
+{
+  "stage": "04-gen-scenarios",
+  "dataset": "dev",
+  "generator": "google/gemma-4-12b-qat",
+  "seed": 42,
+  "total": 500,
+  "generatedThisRun": 500,
+  "failedThisRun": 0,
+  "retriesThisRun": 2,
+  "byClass": {
+    "clear": 250,
+    "ambiguous": 150,
+    "out_of_scope": 50,
+    "underspecified": 50
+  },
+  "byLanguage": {
+    "en": 500
+  },
+  "orgs": 50,
+  "meanMessageChars": 119.8,
+  "generatedAt": "2026-09-19T10:36:30.318Z",
+  "durationMs": 351264
+}

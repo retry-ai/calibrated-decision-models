@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these reproducibility artifacts, please cite the accompanying paper and this repository release."
+title: "Distribution-Target Supervision for Calibrated Small Decision Models: Reproducibility Artifacts"
+type: software
+version: "1.0.0"
+abstract: "Pipeline, training and evaluation code, frozen benchmarks, statistics and manifests for a study of small decision models distilled against designed target distributions, with a paper rendered from the pipeline's outputs."
+authors:
+  - family-names: "Sipilä"
+    given-names: "Mika"
+    affiliation: "Retry AI Studio, Dubai, United Arab Emirates"
+    orcid: "https://orcid.org/0000-0002-5912-840X"
+repository-code: "https://github.com/retry-ai/calibrated-decision-models"
+url: "https://github.com/retry-ai/calibrated-decision-models"
+keywords:
+  - "small language models"
+  - "calibration"
+  - "decision models"
+  - "synthetic data"
+  - "knowledge distillation"
+  - "reproducibility"

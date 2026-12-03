@@ -1,0 +1,8 @@
+This repository uses multiple licenses.
+
+- Software in `scripts/`, `train/`, `bench/` and `serve/`: MIT License (`LICENSES/MIT.txt`).
+- Paper text, template and PDF in `paper/`: Creative Commons Attribution 4.0 International (`LICENSES/CC-BY-4.0.txt`).
+- Frozen benchmarks, statistics and manifests in `data/`: Creative Commons Attribution 4.0 International (`LICENSES/CC-BY-4.0.txt`).
+- Documentation: Creative Commons Attribution 4.0 International (`LICENSES/CC-BY-4.0.txt`).
+
+Raw register pulls, generation logs, organization worlds, training exports and model weights are not included and are not licensed by this repository.

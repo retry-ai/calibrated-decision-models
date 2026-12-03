@@ -1,0 +1,37 @@
+{
+  "benchmark": "v1",
+  "dataset": "full",
+  "frozenAt": "2026-09-23T08:03:30.811Z",
+  "records": 959,
+  "byClass": {
+    "clear": 552,
+    "underspecified": 112,
+    "out_of_scope": 103,
+    "ambiguous": 192
+  },
+  "variants": {
+    "original": {
+      "file": "original.jsonl",
+      "sha256": "602efbb868143df51bdc1ad17dd1de425ba00a2f453d55212382e2579ce686ad",
+      "records": 959
+    },
+    "shuffled": {
+      "derivedFrom": "original.jsonl",
+      "shuffleSeed": 7,
+      "note": "runtime permutation of options per row, defer last (train/common.py permute_options)"
+    },
+    "paraphrased": {
+      "file": "paraphrased.jsonl",
+      "sha256": "f69b126bdc555455f96a3dfa55e037fbd822301289b5998d696b552b500de9f1",
+      "records": 959,
+      "paraphraser": {
+        "model": "mistral-small-3.2-24b-instruct-2506",
+        "meanWordOverlap": 0.175
+      }
+    }
+  },
+  "sources": {
+    "original": "data\\training\\soft.full.test.jsonl",
+    "paraphrased": "data\\training\\soft.full.test.para.jsonl"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "experiment": "E1-calibration",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "runs/qwen15b-full-shuf",
+  "data": "../data/training/soft.full.test.para.jsonl",
+  "dataSha256": "f69b126bdc555455f96a3dfa55e037fbd822301289b5998d696b552b500de9f1",
+  "records": 959,
+  "shuffleSeed": 7,
+  "temperature": 0.7987,
+  "raw": {
+    "byClass": {
+      "clear": {
+        "n": 552,
+        "meanConfidence": 0.9138,
+        "accuracy": 0.9873,
+        "meanDeferMass": 0.0454,
+        "meanKlToTarget": 0.1228
+      },
+      "underspecified": {
+        "n": 112,
+        "meanConfidence": 0.7265,
+        "accuracy": 0.9554,
+        "meanDeferMass": 0.1162,
+        "meanKlToTarget": 0.7126
+      },
+      "out_of_scope": {
+        "n": 103,
+        "meanConfidence": 0.9057,
+        "accuracy": 0.8641,
+        "meanDeferMass": 0.8733,
+        "meanKlToTarget": 0.2215
+      },
+      "ambiguous": {
+        "n": 192,
+        "meanConfidence": 0.4019,
+        "accuracy": 0.7396,
+        "meanDeferMass": 0.101,
+        "meanKlToTarget": 1.0899
+      }
+    },
+    "meanKlToTarget": 0.3959,
+    "eceClear": 0.0735,
+    "ece": 0.1322
+  },
+  "temperatureScaled": {
+    "byClass": {
+      "clear": {
+        "n": 552,
+        "meanConfidence": 0.9444,
+        "accuracy": 0.9873,
+        "meanDeferMass": 0.0279,
+        "meanKlToTarget": 0.0909
+      },
+      "underspecified": {
+        "n": 112,
+        "meanConfidence": 0.7872,
+        "accuracy": 0.9554,
+        "meanDeferMass": 0.0899,
+        "meanKlToTarget": 0.8832
+      },
+      "out_of_scope": {
+        "n": 103,
+        "meanConfidence": 0.9236,
+        "accuracy": 0.8641,
+        "meanDeferMass": 0.8834,
+        "meanKlToTarget": 0.2179
+      },
+      "ambiguous": {
+        "n": 192,
+        "meanConfidence": 0.4554,
+        "accuracy": 0.7396,
+        "meanDeferMass": 0.084,
+        "meanKlToTarget": 1.1632
+      }
+    },
+    "meanKlToTarget": 0.4118,
+    "eceClear": 0.0429,
+    "ece": 0.0948
+  },
+  "confidenceLadderHolds": true,
+  "durationSec": 56.1,
+  "generatedAt": "2026-09-22T17:44:35Z"
+}

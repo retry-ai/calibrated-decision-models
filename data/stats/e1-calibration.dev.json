@@ -1,0 +1,82 @@
+{
+  "experiment": "E1-calibration",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "adapter": "runs\\qwen15b-dev",
+  "data": "..\\data\\training\\soft.dev.test.jsonl",
+  "dataSha256": "4c199c631110bff51dbb8c88b617a2a016514f279cd6e1824277b7ba81f3d895",
+  "records": 60,
+  "temperature": 1.1271,
+  "raw": {
+    "byClass": {
+      "clear": {
+        "n": 30,
+        "meanConfidence": 0.8514,
+        "accuracy": 0.9,
+        "meanDeferMass": 0.0408,
+        "meanKlToTarget": 0.2676
+      },
+      "ambiguous": {
+        "n": 18,
+        "meanConfidence": 0.5152,
+        "accuracy": 0.8889,
+        "meanDeferMass": 0.0862,
+        "meanKlToTarget": 1.1153
+      },
+      "out_of_scope": {
+        "n": 6,
+        "meanConfidence": 0.7307,
+        "accuracy": 0.6667,
+        "meanDeferMass": 0.5267,
+        "meanKlToTarget": 1.0289
+      },
+      "underspecified": {
+        "n": 6,
+        "meanConfidence": 0.6433,
+        "accuracy": 1.0,
+        "meanDeferMass": 0.0548,
+        "meanKlToTarget": 1.139
+      }
+    },
+    "meanKlToTarget": 0.6852,
+    "eceClear": 0.1374,
+    "ece": 0.1657
+  },
+  "temperatureScaled": {
+    "byClass": {
+      "clear": {
+        "n": 30,
+        "meanConfidence": 0.8112,
+        "accuracy": 0.9,
+        "meanDeferMass": 0.0528,
+        "meanKlToTarget": 0.3077
+      },
+      "ambiguous": {
+        "n": 18,
+        "meanConfidence": 0.4742,
+        "accuracy": 0.8889,
+        "meanDeferMass": 0.094,
+        "meanKlToTarget": 1.0764
+      },
+      "out_of_scope": {
+        "n": 6,
+        "meanConfidence": 0.6847,
+        "accuracy": 0.6667,
+        "meanDeferMass": 0.5021,
+        "meanKlToTarget": 1.022
+      },
+      "underspecified": {
+        "n": 6,
+        "meanConfidence": 0.5966,
+        "accuracy": 1.0,
+        "meanDeferMass": 0.0644,
+        "meanKlToTarget": 1.0682
+      }
+    },
+    "meanKlToTarget": 0.6858,
+    "eceClear": 0.1415,
+    "ece": 0.2073
+  },
+  "confidenceLadderHolds": true,
+  "durationSec": 4.6,
+  "generatedAt": "2026-09-19T13:22:34Z"
+}

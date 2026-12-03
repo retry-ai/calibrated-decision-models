@@ -1,0 +1,12 @@
+# Large, regenerable or identity-bearing pipeline outputs stay out of the repository.
+# data/benchmark, data/stats and data/manifests are committed (see DATA_AVAILABILITY.md).
+data/raw/
+data/worlds/
+data/scenarios/
+data/training/
+data/materialize/
+results/
+__pycache__/
+models/
+paper/paper.html
+paper/fonts/

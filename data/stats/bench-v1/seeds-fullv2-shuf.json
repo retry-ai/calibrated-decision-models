@@ -1,0 +1,403 @@
+{
+  "records": {
+    "mean": 959.0,
+    "min": 959.0,
+    "max": 959.0,
+    "sd": 0.0,
+    "n": 3
+  },
+  "temperature": {
+    "mean": 1.1356,
+    "min": 1.0044,
+    "max": 1.3077,
+    "sd": 0.1557,
+    "n": 3
+  },
+  "raw": {
+    "byClass": {
+      "clear": {
+        "n": {
+          "mean": 552.0,
+          "min": 552.0,
+          "max": 552.0,
+          "sd": 0.0,
+          "n": 3
+        },
+        "meanConfidence": {
+          "mean": 0.913,
+          "min": 0.8904,
+          "max": 0.9281,
+          "sd": 0.0199,
+          "n": 3
+        },
+        "accuracy": {
+          "mean": 0.9807,
+          "min": 0.9728,
+          "max": 0.9873,
+          "sd": 0.0073,
+          "n": 3
+        },
+        "meanDeferMass": {
+          "mean": 0.0523,
+          "min": 0.0429,
+          "max": 0.0597,
+          "sd": 0.0086,
+          "n": 3
+        },
+        "meanKlToTarget": {
+          "mean": 0.1355,
+          "min": 0.1176,
+          "max": 0.1448,
+          "sd": 0.0155,
+          "n": 3
+        }
+      },
+      "underspecified": {
+        "n": {
+          "mean": 112.0,
+          "min": 112.0,
+          "max": 112.0,
+          "sd": 0.0,
+          "n": 3
+        },
+        "meanConfidence": {
+          "mean": 0.6138,
+          "min": 0.5983,
+          "max": 0.6355,
+          "sd": 0.0193,
+          "n": 3
+        },
+        "accuracy": {
+          "mean": 0.9732,
+          "min": 0.9643,
+          "max": 0.9821,
+          "sd": 0.0089,
+          "n": 3
+        },
+        "meanDeferMass": {
+          "mean": 0.2618,
+          "min": 0.2291,
+          "max": 0.2942,
+          "sd": 0.0326,
+          "n": 3
+        },
+        "meanKlToTarget": {
+          "mean": 0.4358,
+          "min": 0.4167,
+          "max": 0.4477,
+          "sd": 0.0167,
+          "n": 3
+        }
+      },
+      "out_of_scope": {
+        "n": {
+          "mean": 103.0,
+          "min": 103.0,
+          "max": 103.0,
+          "sd": 0.0,
+          "n": 3
+        },
+        "meanConfidence": {
+          "mean": 0.9813,
+          "min": 0.9733,
+          "max": 0.994,
+          "sd": 0.0111,
+          "n": 3
+        },
+        "accuracy": {
+          "mean": 0.9903,
+          "min": 0.9709,
+          "max": 1.0,
+          "sd": 0.0168,
+          "n": 3
+        },
+        "meanDeferMass": {
+          "mean": 0.9805,
+          "min": 0.9709,
+          "max": 0.994,
+          "sd": 0.012,
+          "n": 3
+        },
+        "meanKlToTarget": {
+          "mean": 0.0226,
+          "min": 0.0064,
+          "max": 0.0375,
+          "sd": 0.0156,
+          "n": 3
+        }
+      },
+      "ambiguous": {
+        "n": {
+          "mean": 192.0,
+          "min": 192.0,
+          "max": 192.0,
+          "sd": 0.0,
+          "n": 3
+        },
+        "meanConfidence": {
+          "mean": 0.4476,
+          "min": 0.4224,
+          "max": 0.4893,
+          "sd": 0.0364,
+          "n": 3
+        },
+        "accuracy": {
+          "mean": 0.8125,
+          "min": 0.8073,
+          "max": 0.8229,
+          "sd": 0.009,
+          "n": 3
+        },
+        "meanDeferMass": {
+          "mean": 0.0498,
+          "min": 0.0386,
+          "max": 0.0706,
+          "sd": 0.018,
+          "n": 3
+        },
+        "meanKlToTarget": {
+          "mean": 0.7768,
+          "min": 0.74,
+          "max": 0.8078,
+          "sd": 0.0343,
+          "n": 3
+        }
+      }
+    },
+    "meanKlToTarget": {
+      "mean": 0.2868,
+      "min": 0.2837,
+      "max": 0.2894,
+      "sd": 0.0029,
+      "n": 3
+    },
+    "eceClear": {
+      "mean": 0.0682,
+      "min": 0.0538,
+      "max": 0.0969,
+      "sd": 0.0249,
+      "n": 3
+    },
+    "ece": {
+      "mean": 0.1551,
+      "min": 0.137,
+      "max": 0.1774,
+      "sd": 0.0205,
+      "n": 3
+    }
+  },
+  "temperatureScaled": {
+    "byClass": {
+      "clear": {
+        "n": {
+          "mean": 552.0,
+          "min": 552.0,
+          "max": 552.0,
+          "sd": 0.0,
+          "n": 3
+        },
+        "meanConfidence": {
+          "mean": 0.8964,
+          "min": 0.8849,
+          "max": 0.9146,
+          "sd": 0.016,
+          "n": 3
+        },
+        "accuracy": {
+          "mean": 0.9807,
+          "min": 0.9728,
+          "max": 0.9873,
+          "sd": 0.0073,
+          "n": 3
+        },
+        "meanDeferMass": {
+          "mean": 0.0584,
+          "min": 0.0478,
+          "max": 0.0674,
+          "sd": 0.0099,
+          "n": 3
+        },
+        "meanKlToTarget": {
+          "mean": 0.1516,
+          "min": 0.1315,
+          "max": 0.1782,
+          "sd": 0.024,
+          "n": 3
+        }
+      },
+      "underspecified": {
+        "n": {
+          "mean": 112.0,
+          "min": 112.0,
+          "max": 112.0,
+          "sd": 0.0,
+          "n": 3
+        },
+        "meanConfidence": {
+          "mean": 0.5835,
+          "min": 0.5692,
+          "max": 0.5969,
+          "sd": 0.0139,
+          "n": 3
+        },
+        "accuracy": {
+          "mean": 0.9732,
+          "min": 0.9643,
+          "max": 0.9821,
+          "sd": 0.0089,
+          "n": 3
+        },
+        "meanDeferMass": {
+          "mean": 0.2652,
+          "min": 0.2293,
+          "max": 0.3021,
+          "sd": 0.0364,
+          "n": 3
+        },
+        "meanKlToTarget": {
+          "mean": 0.4193,
+          "min": 0.3783,
+          "max": 0.4475,
+          "sd": 0.0364,
+          "n": 3
+        }
+      },
+      "out_of_scope": {
+        "n": {
+          "mean": 103.0,
+          "min": 103.0,
+          "max": 103.0,
+          "sd": 0.0,
+          "n": 3
+        },
+        "meanConfidence": {
+          "mean": 0.9736,
+          "min": 0.9656,
+          "max": 0.9822,
+          "sd": 0.0083,
+          "n": 3
+        },
+        "accuracy": {
+          "mean": 0.9903,
+          "min": 0.9709,
+          "max": 1.0,
+          "sd": 0.0168,
+          "n": 3
+        },
+        "meanDeferMass": {
+          "mean": 0.9728,
+          "min": 0.9656,
+          "max": 0.9822,
+          "sd": 0.0085,
+          "n": 3
+        },
+        "meanKlToTarget": {
+          "mean": 0.0307,
+          "min": 0.0188,
+          "max": 0.0377,
+          "sd": 0.0104,
+          "n": 3
+        }
+      },
+      "ambiguous": {
+        "n": {
+          "mean": 192.0,
+          "min": 192.0,
+          "max": 192.0,
+          "sd": 0.0,
+          "n": 3
+        },
+        "meanConfidence": {
+          "mean": 0.4161,
+          "min": 0.407,
+          "max": 0.4212,
+          "sd": 0.0079,
+          "n": 3
+        },
+        "accuracy": {
+          "mean": 0.8125,
+          "min": 0.8073,
+          "max": 0.8229,
+          "sd": 0.009,
+          "n": 3
+        },
+        "meanDeferMass": {
+          "mean": 0.0551,
+          "min": 0.0405,
+          "max": 0.075,
+          "sd": 0.0179,
+          "n": 3
+        },
+        "meanKlToTarget": {
+          "mean": 0.7698,
+          "min": 0.7403,
+          "max": 0.8092,
+          "sd": 0.0355,
+          "n": 3
+        }
+      }
+    },
+    "meanKlToTarget": {
+      "mean": 0.2936,
+      "min": 0.288,
+      "max": 0.3009,
+      "sd": 0.0066,
+      "n": 3
+    },
+    "eceClear": {
+      "mean": 0.0843,
+      "min": 0.0673,
+      "max": 0.0977,
+      "sd": 0.0155,
+      "n": 3
+    },
+    "ece": {
+      "mean": 0.1753,
+      "min": 0.1673,
+      "max": 0.1804,
+      "sd": 0.007,
+      "n": 3
+    }
+  },
+  "confidenceLadderHolds": {
+    "all": true,
+    "any": true,
+    "n": 3
+  },
+  "scaledMinusRawMeanKl": {
+    "mean": 0.0068,
+    "min": 0.0006,
+    "max": 0.0115,
+    "sd": 0.0056,
+    "n": 3
+  },
+  "sources": [
+    {
+      "adapter": "runs/qwen15b-fullv2-shuf",
+      "benchmark": {
+        "version": "v1",
+        "variant": "shuffled",
+        "dataset": "full"
+      },
+      "dataSha256": "602efbb868143df51bdc1ad17dd1de425ba00a2f453d55212382e2579ce686ad"
+    },
+    {
+      "adapter": "runs/qwen15b-fullv2-shuf-s43",
+      "benchmark": {
+        "version": "v1",
+        "variant": "shuffled",
+        "dataset": "full"
+      },
+      "dataSha256": "602efbb868143df51bdc1ad17dd1de425ba00a2f453d55212382e2579ce686ad"
+    },
+    {
+      "adapter": "runs/qwen15b-fullv2-shuf-s44",
+      "benchmark": {
+        "version": "v1",
+        "variant": "shuffled",
+        "dataset": "full"
+      },
+      "dataSha256": "602efbb868143df51bdc1ad17dd1de425ba00a2f453d55212382e2579ce686ad"
+    }
+  ]
+}

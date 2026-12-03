@@ -1,0 +1,15 @@
+{
+  "stage": "04b-paraphrase",
+  "dataset": "fullv2",
+  "split": "test",
+  "model": "mistral-small-3.2-24b-instruct-2506",
+  "source": "data/training/soft.fullv2.test.jsonl",
+  "total": 504,
+  "writtenThisRun": 504,
+  "failedThisRun": 0,
+  "retriesThisRun": 0,
+  "meanWordOverlapThisRun": 0.165,
+  "maxSimilarity": 0.7,
+  "generatedAt": "2026-09-24T05:25:26.422Z",
+  "durationMs": 162131
+}

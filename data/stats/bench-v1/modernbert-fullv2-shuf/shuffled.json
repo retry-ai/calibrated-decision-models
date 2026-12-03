@@ -1,0 +1,90 @@
+{
+  "experiment": "E1-calibration",
+  "model": "runs/modernbert-fullv2-shuf",
+  "adapter": null,
+  "shape": "choose",
+  "head": "encoder-slots",
+  "data": "../data/benchmark/v1\\original.jsonl",
+  "dataSha256": "602efbb868143df51bdc1ad17dd1de425ba00a2f453d55212382e2579ce686ad",
+  "benchmark": {
+    "version": "v1",
+    "variant": "shuffled",
+    "dataset": "full"
+  },
+  "records": 959,
+  "shuffleSeed": 7,
+  "temperature": 0.9111,
+  "raw": {
+    "byClass": {
+      "clear": {
+        "n": 552,
+        "meanConfidence": 0.2984,
+        "accuracy": 0.3388,
+        "meanDeferMass": 0.2151,
+        "meanKlToTarget": 1.7194
+      },
+      "underspecified": {
+        "n": 112,
+        "meanConfidence": 0.2908,
+        "accuracy": 0.8482,
+        "meanDeferMass": 0.2408,
+        "meanKlToTarget": 0.964
+      },
+      "out_of_scope": {
+        "n": 103,
+        "meanConfidence": 0.3044,
+        "accuracy": 0.8641,
+        "meanDeferMass": 0.2883,
+        "meanKlToTarget": 1.2643
+      },
+      "ambiguous": {
+        "n": 192,
+        "meanConfidence": 0.2747,
+        "accuracy": 0.1875,
+        "meanDeferMass": 0.2311,
+        "meanKlToTarget": 1.4061
+      }
+    },
+    "meanKlToTarget": 1.5196,
+    "eceClear": 0.0922,
+    "ece": 0.1338
+  },
+  "temperatureScaled": {
+    "byClass": {
+      "clear": {
+        "n": 552,
+        "meanConfidence": 0.3168,
+        "accuracy": 0.3388,
+        "meanDeferMass": 0.2225,
+        "meanKlToTarget": 1.7097
+      },
+      "underspecified": {
+        "n": 112,
+        "meanConfidence": 0.3086,
+        "accuracy": 0.8482,
+        "meanDeferMass": 0.2518,
+        "meanKlToTarget": 0.9462
+      },
+      "out_of_scope": {
+        "n": 103,
+        "meanConfidence": 0.3243,
+        "accuracy": 0.8641,
+        "meanDeferMass": 0.3059,
+        "meanKlToTarget": 1.2086
+      },
+      "ambiguous": {
+        "n": 192,
+        "meanConfidence": 0.2905,
+        "accuracy": 0.1875,
+        "meanDeferMass": 0.2412,
+        "meanKlToTarget": 1.4295
+      }
+    },
+    "meanKlToTarget": 1.5106,
+    "eceClear": 0.0955,
+    "ece": 0.1139
+  },
+  "confidenceLadderHolds": true,
+  "durationSec": 16.0,
+  "generatedAt": "2026-09-24T14:07:50Z"
+}

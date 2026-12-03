@@ -1,0 +1,14 @@
+{
+  "stage": "03-enrich-worlds",
+  "dataset": "dev",
+  "generator": "google/gemma-4-12b-qat",
+  "enrichedTotal": 50,
+  "enrichedThisRun": 34,
+  "failedThisRun": 0,
+  "retriesThisRun": 5,
+  "meanAgents": 3.04,
+  "meanCapabilities": 6.52,
+  "generatedAt": "2026-09-19T09:30:36.279Z",
+  "endpointHost": "127.0.0.1:1234",
+  "durationMs": 539455
+}

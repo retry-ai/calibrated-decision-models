@@ -1,0 +1,25 @@
+{
+  "stage": "00-pull-prh",
+  "dataset": "dev",
+  "source": "PRH / Finnish Business Information System open data (avoindata.prh.fi)",
+  "license": "CC BY 4.0 — attribution: Finnish Patent and Registration Office (PRH)",
+  "endpoint": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies",
+  "snapshotDate": "2026-09-19",
+  "seed": 42,
+  "pages": [
+    1,
+    1444,
+    2257,
+    3702,
+    4349,
+    4964,
+    5160,
+    5531,
+    7040,
+    7148
+  ],
+  "recordsPulled": 1000,
+  "complete": true,
+  "pulledInMs": 7232,
+  "finishedAt": "2026-09-19T08:33:28.187Z"
+}

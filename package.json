@@ -1,0 +1,24 @@
+{
+  "name": "calibrated-decision-models",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Research pipeline: register-grounded synthetic decision data, a small distilled decision model, and a paper rendered from pipeline outputs. Zero runtime dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "pull": "node scripts/00-pull-prh.mjs",
+    "tol": "node scripts/00b-pull-tol.mjs",
+    "stats": "node scripts/01-frame-stats.mjs",
+    "paper": "node scripts/render-paper.mjs",
+    "paper:draft": "node scripts/render-paper.mjs --draft",
+    "worlds": "node scripts/02-sample-worlds.mjs --dataset full --orgs 500",
+    "all": "npm run pull && npm run tol && npm run stats && npm run worlds && npm run paper",
+    "dev:pull": "node scripts/00-pull-prh.mjs --dev-pages 10 --seed 42",
+    "dev:stats": "node scripts/01-frame-stats.mjs --dataset dev",
+    "dev:worlds": "node scripts/02-sample-worlds.mjs --dataset dev --orgs 50 --seed 42",
+    "dev:scenarios": "node scripts/04-gen-scenarios.mjs --dataset dev --dry-run",
+    "dev:all": "npm run dev:pull && npm run tol && npm run dev:stats && npm run dev:worlds && npm run paper:draft"
+  }
+}

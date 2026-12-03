@@ -1,0 +1,6 @@
+torch>=2.3
+transformers>=4.44
+peft>=0.12
+accelerate>=0.33
+# 4-bit QLoRA only (students ~7B+ on 24 GB); optional otherwise
+bitsandbytes>=0.43 ; platform_system != "Darwin"

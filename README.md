@@ -1,7 +1,8 @@
 # Calibrated small decision models: pipeline, benchmark and paper
 
 Reproducibility artifacts for the preprint *Distribution-Target Supervision
-for Calibrated Small Decision Models* (Mika Sipilä, 2026; PDF in `paper/`).
+for Calibrated Small Decision Models* (Mika Sipilä, 2026; PDF in `paper/`,
+preprint at https://doi.org/10.5281/zenodo.24789810).
 
 The repository holds a research pipeline that builds synthetic
 decision-training data grounded in the Finnish business register, distils a

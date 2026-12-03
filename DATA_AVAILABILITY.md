@@ -3,6 +3,7 @@
 The public release is designed to let a reader check every number in the paper and score their own model on the frozen benchmark, without publishing anything derived from identifiable register records.
 
 The immutable public snapshot corresponding to release **v1.0.0** is archived on Zenodo at **https://doi.org/10.5281/zenodo.24789721**. The repository-wide concept DOI is `10.5281/zenodo.24789720`.
+The accompanying paper preprint is archived separately on Zenodo at **https://doi.org/10.5281/zenodo.24789810**.
 
 ## Included
 

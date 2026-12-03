@@ -21,3 +21,13 @@ keywords:
   - "synthetic data"
   - "knowledge distillation"
   - "reproducibility"
+
+references:
+  - type: article
+    authors:
+      - family-names: "Sipilä"
+        given-names: "Mika"
+        affiliation: "Retry AI Studio, Dubai, United Arab Emirates"
+        orcid: "https://orcid.org/0000-0002-5912-840X"
+    title: "Distribution-Target Supervision for Calibrated Small Decision Models"
+    doi: "10.5281/zenodo.24789810"

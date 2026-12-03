@@ -23,37 +23,35 @@ Licensed under CC BY 4.0.
 
 ## Abstract
 
-Agent platforms make small routing and judgment decisions constantly, and
-serving them from small local models is attractive only if the model's
-confidence can be trusted. Real decision logs record what was chosen,
-never whether the situation was uncertain. We propose to synthesize
-decision *distributions* rather than answers: a generative process first
-fixes the intended target distribution of each training example —
-concentrated on one option, split between two, split between an option
-and deferral, or concentrated on deferral — and only then writes the
-message, so uncertainty is a supervised target rather than something
-inferred afterwards. Organizations are sampled from the industry
-distribution of a national business register, identity-free by
-construction; an independent open-weight model audits every scenario
-against its construction label rather than labelling it, and during
-development that audit caught an error in our own label semantics. A
-1.5B-parameter student trained with a KL objective against the
-constructed distributions reproduces them far better than its untrained
-base (mean KL {{stat:e1-base.raw.meanKlToTarget}} to
+Agent platforms constantly make small routing and judgment decisions.
+Serving those from a small local model only works if the model's
+confidence can be trusted, and real decision logs cannot teach that: they
+record what was chosen, not whether the situation was uncertain. We
+synthesize decision *distributions* instead of answers. A generative
+process first fixes the target distribution of each training example (all
+mass on one option, split between two options, split between an option
+and deferral, or all mass on deferral) and only then writes the message,
+which makes uncertainty a supervised target. Organizations are sampled
+from the industry distribution of a national business register and carry
+no real identities. An independent open-weight model audits every
+scenario against its construction label, and during development that
+audit caught an error in our own label semantics. A 1.5B-parameter
+student trained with a KL objective against the constructed distributions
+fits them far better than its untrained base: mean KL falls from
+{{stat:e1-base.raw.meanKlToTarget}} to
 {{stat:e1-calibration.temperatureScaled.meanKlToTarget}} on held-out
-organizations; on constructed-ambiguous cases its confidence falls to
+organizations, and on constructed-ambiguous cases confidence drops to
 near the 0.5 target while accuracy within the label support more than
-doubles), and the behaviour persists under option-order
-randomisation, under a third-family rewrite of every test message, on
-industries absent from training, and across seeds; a 149M bidirectional
-encoder trained on the same targets reproduces the structure at a
-measurable cost in the uncertainty classes. A hard-label control
-shows where distribution supervision matters: per-example uncertainty
-survives where a hard collapse is systematically biased. What is
-demonstrated is calibration to *constructed* uncertainty; calibration on
-production traffic is left to shadow deployment. The pipeline is
-scripted end to end from public register data and open-weight models,
-and this document is rendered from its outputs.
+doubles. The behaviour holds under option-order randomisation, under a
+rewrite of every test message by a third model family, on industries
+absent from training, and across seeds. A 149M bidirectional encoder
+trained on the same targets reproduces the structure, with a measurable
+cost in the uncertainty classes. A hard-label control shows where
+distribution targets matter: where collapsing to a single label is
+systematically biased. The result is calibration to *constructed*
+uncertainty. Calibration on production traffic is left to shadow
+deployment. The pipeline is scripted end to end from public register data
+and open-weight models, and the paper is rendered from its outputs.
 
 ## 1. Introduction
 
@@ -75,8 +73,7 @@ Frontier API models serve this workload today, and poorly along exactly
 those dimensions: each decision costs a network round-trip and metered
 tokens, the serving model changes underneath the deployment, and the
 decision process cannot be replayed bit-for-bit. A small locally-run model
-would fix cost, latency, residency and replayability at a stroke — *if* it
-can be trusted, and for decision workloads trust has a precise meaning:
+would fix cost, latency, residency and replayability at a stroke, but only if it can be trusted. For decision workloads trust has a precise meaning:
 **calibration**. A router that is wrong 10% of the time is useful if its
 confidence identifies which 10%; a router that is uniformly confident is
 operationally dangerous at any accuracy, because nothing separates its good
@@ -95,9 +92,7 @@ process fixes the intended target distribution *ex ante*: a message
 written to be undecidable between exactly two capabilities carries a
 0.5/0.5 target, and a student is scored on its distance from that
 distribution. Authorship does not guarantee that every such message is
-semantically undecidable — an individual constructed-ambiguous message
-may lean toward one reading, which bounds the achievable fit (§10) —
-but it does make the *intended* uncertainty of every example known,
+semantically undecidable: an individual constructed-ambiguous message may lean toward one reading, which bounds the achievable fit (§10). It does make the *intended* uncertainty of every example known,
 which is what supervision needs. Uncertainty becomes a supervised
 target, and the object we measure is **construction-relative
 calibration**: agreement between the student's distribution and the
@@ -113,9 +108,7 @@ This paper makes four contributions:
 
 1. **A registry-grounded world sampler** (§4): fictional organizations
    drawn from the true industry distribution of a national business
-   register, so the synthetic economy inherits real-world skew —
-   construction firms, wholesalers and holding companies in realistic
-   proportions — while remaining identity-free by construction.
+   register, so the synthetic economy inherits real-world skew (construction firms, wholesalers and holding companies in realistic proportions) while remaining identity-free by construction.
 2. **Scenario generation with labels by construction** (§5): four scenario
    classes (clear / ambiguous / underspecified / out-of-scope) whose labels
    and *target confidence distributions* are fixed before any text is
@@ -123,8 +116,7 @@ This paper makes four contributions:
    leaking labels into surface form.
 3. **An independent audit protocol** (§6) in which a second model family
    answers every scenario cold and its agreement with the construction
-   labels serves as the dataset's quality score — a protocol that, during
-   development, caught a label-semantics error in our own design (§6).
+   labels serves as the dataset's quality score. During development this protocol caught a label-semantics error in our own design (§6).
 4. **Distribution-target distillation and its evaluation** (§7–§9): a
    small student trained with a KL objective against the construction
    distributions, evaluated on held-out organizations by KL to target,
@@ -138,8 +130,7 @@ This paper makes four contributions:
 The platform context explains the choice of properties: the pipeline is
 developed alongside an enterprise agent platform in which every artifact
 enters production through an evaluation-gated promotion, and a decision
-model is the next artifact class under that gate — promoted on its
-evaluation, pinned by version, every decision an auditable event. That is
+model is the next artifact class under that gate: promoted on its evaluation, pinned by version, with every decision an auditable event. That is
 why the metric is distance to a designed target rather than agreement
 with a judge. The paper studies the model and its data; the platform
 appears only where it constrains the design.
@@ -148,8 +139,7 @@ appears only where it constrains the design.
 
 **Small task-scoped decision models.** Commercial systems have recently
 converged on the thesis that decisions are a distinct workload:
-TypeSafe's "System One" model Jev answers typed questions — choice,
-score and yes/no ("noul") in its API — with calibrated probabilities
+TypeSafe's "System One" model Jev answers typed questions (choice, score and yes/no, called "noul" in its API) with calibrated probabilities
 [1], and Cactus Compute's Needle 3 targets on-device tool calling with a
 model of tens of megabytes [2]. Cloudflare's Clef and Clef-flash target
 the same category as Jev at larger scale (9B/27B backbones, an
@@ -160,7 +150,7 @@ addresses where calibrated supervision comes from, which is this paper's
 focus, nor the governed lifecycle around deployment. Clef operates well
 above our 149M–1.5B ladder and Needle below it. Our decision
 vocabulary additionally separates *underspecified-but-in-domain* from
-*out-of-scope* — a distinction our audit protocol shows matters (§6).
+*out-of-scope*, a distinction our audit protocol shows matters (§6).
 
 **Calibration and selective prediction.** Post-hoc temperature scaling
 [3] remains the standard correction for overconfident classifiers, with
@@ -169,8 +159,7 @@ prediction [5, 6] and learning-to-defer [7, 8] formalize the
 accept/reject decision. We differ in supplying calibration
 *targets in the training data itself*: rather than correcting a model's
 confidence after training, ambiguity is constructed into the corpus and
-distilled directly, with temperature scaling retained only as a final
-check — which our results suggest changes little for distribution-target
+distilled directly, with temperature scaling retained only as a final check, which our results suggest changes little for distribution-target
 students (§9).
 
 **Synthetic data for supervision.** Distillation from larger teachers is
@@ -200,8 +189,7 @@ rather than trusted.
 The platform's decision surfaces share a small vocabulary of decision
 types: `choose` (one option from a described set), `choose_many`,
 `verdict` (pass/fail with reason), `score`, `rubric` (multi-question
-structured judgment), and the distinguished option `defer` — decline to
-decide and escalate. This paper's experiments cover `choose` with `defer`,
+structured judgment), and the distinguished option `defer` (decline to decide and escalate). This paper's experiments cover `choose` with `defer`,
 the dispatcher's task; the pipeline and record format are
 decision-type-generic.
 
@@ -237,8 +225,7 @@ comes from the official labels plus generated enrichment.)
 The register spans classification vintages. Codes are normalized to TOL
 2025 via Statistics Finland's official correspondence tables
 (2002→2008→2025), and each code set's vintage is **detected empirically**
-against the official vocabularies rather than assumed — a safeguard that
-immediately paid for itself: the register contains four coexisting code
+against the official vocabularies rather than assumed. The safeguard paid for itself immediately: the register contains four coexisting code
 sets, and our initial assumption about which was which proved wrong.
 {{stat:frame.businessLine.normalizedToTol2025}} records normalize cleanly;
 {{stat:frame.businessLine.unnormalizable}} do not.
@@ -247,8 +234,7 @@ Organization worlds are then sampled stratified over the TOL 2025
 two-digit distribution of the eligible pool (living limited companies):
 {{stat:worlds.orgs}} worlds from a pool of {{stat:worlds.eligiblePool}}.
 The sampler is **identity-free by construction**: company names and
-business identifiers are never read out of register records — only
-industry class, legal form, status and registration year — so no released
+business identifiers are never read out of register records, only industry class, legal form, status and registration year, so no released
 artifact can contain a register identity (§Ethics). Each world receives a
 fictional name and identifier, and an LLM enrichment stage generates its
 concrete business description, agents, and a capability roster of 5–9
@@ -267,26 +253,26 @@ its language, its sender role, and the specific capability (or pair) it
 concerns. Only then does a generator model write the message text to
 match. Four classes:
 
-- **clear** — the planner picks one capability; the message must be a
+- **clear**: the planner picks one capability; the message must be a
   request that capability unambiguously handles. Label: that option;
   target distribution 1.0 on it.
-- **ambiguous** — the planner picks two capabilities; the message must be
+- **ambiguous**: the planner picks two capabilities; the message must be
   genuinely undecidable between them without a follow-up question. Label:
   split; target 0.5/0.5 over the pair. This class carries the calibration
   signal: a confident answer to a constructed-ambiguous message departs
   from the designed target by construction.
-- **underspecified** — the message concerns one capability's area but
+- **underspecified**: the message concerns one capability's area but
   lacks the details needed to act. Label: option-or-defer; target 0.5 on
   the area capability, 0.5 on defer (see §6 for how this class's label was
   corrected by the audit).
-- **out_of_scope** — a plausible business request that matches nothing in
+- **out_of_scope**: a plausible business request that matches nothing in
   the roster. Label: defer; target 1.0 on defer.
 
 The four classes define the target structure: concentrated capability
 mass (clear), split capability/defer mass (underspecified), split
 capability/capability mass (ambiguous), concentrated defer mass
 (out-of-scope). Note that underspecified and ambiguous share the same
-nominal entropy — both are 0.5/0.5 — and differ in the *destination* of
+nominal entropy (both are 0.5/0.5) and differ in the *destination* of
 the second half of the mass, not in the ideal confidence level. The
 **confidence ladder** we report in §9 (mean top-option confidence
 ordered clear > underspecified > ambiguous, with defer mass dominant on
@@ -301,8 +287,7 @@ Two mechanical validators prevent the generator from leaking labels into
 surface form, converting label leakage from a silent dataset flaw into a
 retried generation error: the message may not contain the target
 capability's *name* (or the pair's, for ambiguous), and it may not contain
-any contiguous five-word span from *any* roster description — without the
-latter check, generators reliably paraphrase the target description
+any contiguous five-word span from *any* roster description. Without the latter check, generators reliably paraphrase the target description
 nearly verbatim, and a student could route by n-gram matching rather than
 understanding. Failed generations receive their specific violation as
 feedback and are retried; persistent failures are dropped and counted.
@@ -318,8 +303,7 @@ The current dataset: {{manifest:04-gen-scenarios.full.total}} scenarios across
 ## 6. Independent audit and dataset assembly
 
 An open-weight model from a different family than the generator answers
-every scenario cold — message, option roster, explicit defer option — at
-temperature 0, and its verdict is scored against the construction label.
+every scenario cold (message, option roster, explicit defer option) at temperature 0, and its verdict is scored against the construction label.
 Agreement criteria: clear agrees on the labeled option; ambiguous on
 either labeled option or defer (a confident *third* option is a
 disagreement); underspecified on the area capability or defer;
@@ -334,20 +318,19 @@ ambiguous {{manifest:05-audit-scenarios.full.agreementByClass.ambiguous.rate}}, 
 The audit is a quality gate, not a label source, and it demonstrated
 exactly that role during development. The underspecified class was
 originally labeled pure defer; the auditor disagreed with 92% of those
-labels — while accepting the other classes at 95–98% — and its stated
+labels while accepting the other classes at 95–98%, and its stated
 reasons showed it routing vague-but-in-area messages to the area
 capability. This matches the platform's own dispatcher semantics (the
 routed capability's input schema elicits the missing details), so the
 *label* was wrong, not the data: the class was relabeled option-or-defer,
 which also enriched the target structure from three behavioural regimes
 to four. The
-audit gate's first real catch was thus an error in our own design — the
-intended behavior for a mechanism meant to distrust its authors.
+audit gate's first real catch was thus an error in our own design, which is the intended behavior for a mechanism meant to distrust its authors.
 
 Assembly: clear-class scenarios the auditor rejects are dropped as broken
 generations ({{manifest:06-export-training.full.droppedBrokenClear}} of
 {{manifest:06-export-training.full.totalScenarios}}); ambiguous and defer-class
-disagreements are **retained** — they are the intentionally hard cases.
+disagreements are **retained**, because they are the intentionally hard cases.
 Splits are held out **by organization** (80/10/10; no organization spans
 splits), with optional holdout of entire TOL industry classes for the
 generalization experiment (§8, E2).
@@ -361,9 +344,7 @@ forward pass yields the logits of the option-letter tokens at the answer
 position; a restricted softmax over those letters is the student's
 decision distribution; and the loss is the KL divergence from the target
 distribution. Under this objective, answering 50/50 on a
-constructed-ambiguous case is not hedging to be punished but the exact
-supervised target — the mechanism by which constructed uncertainty becomes
-learned uncertainty.
+constructed-ambiguous case is the exact supervised target, not hedging to be punished. This is the mechanism by which constructed uncertainty becomes learned uncertainty.
 
 Students are parameter-efficient LoRA [13] adaptations of small open-weight
 instruct models [14, 15] (the trainer also supports QLoRA [16] for
@@ -372,8 +353,8 @@ GPU (RTX 3090, 24 GB); a dev-scale training run completes in minutes. The
 first student is Qwen2.5-1.5B-Instruct: a different family from the
 Gemma 4 generator, so the student is not distilled from its own family's
 text; ungated weights, so reproduction is one command; and small enough
-that the full-scale run takes minutes. Other students are E3's business. The
-best-validation checkpoint is kept — at small data scales the final epoch
+that the full-scale run takes minutes. Other students are covered by E3. The
+best-validation checkpoint is kept, because at small data scales the final epoch
 reliably overfits (observed: validation KL falling then rising within
 three epochs). The canonical student is trained with **option-order
 randomisation**: the capability options are permuted per row and epoch
@@ -388,16 +369,16 @@ Experiment labels follow the pipeline's own numbering, which is why they
 are not contiguous. E1, E2, E3 and E8 are reported in §9; E4, E5 and E6
 are not part of this paper and are described in §11.
 
-- **E1 — calibration by construction class** (reported in §9): per-class
+- **E1, calibration by construction class** (reported in §9): per-class
   mean confidence, accuracy against label support, defer mass, and mean KL
   to target, and standard expected calibration error on the clear class,
   for the untrained base model and the trained student; the confidence
   ladder (clear > underspecified > ambiguous in mean confidence, defer
   mass dominant on out-of-scope) is the diagnostic that the student
   separates the classes (§5).
-- **E2 — generalization to held-out industries** (reported in §9): train
+- **E2, generalization to held-out industries** (reported in §9): train
   with entire TOL classes excluded, evaluate on them.
-- **E3 — specialization frontier** (reported in §9): student sizes under
+- **E3, specialization frontier** (reported in §9): student sizes under
   the same data and objective, run as one ladder (Qwen2.5-0.5B, Gemma 4
   E2B, Qwen2.5-1.5B) and reported in one table, preceded by an
   architecture rung (a bidirectional encoder on the same targets).
@@ -408,9 +389,8 @@ are not part of this paper and are described in §11.
   Gemma student shares the generator's family and is reported with that
   caveat; the control that would measure a same-family advantage rather
   than caveat it, and a larger rung, are left to future work (§11).
-- **E8 — recipe versus decision** (reported in §9): every test message is
-  rewritten by a model from a third family — neither the generator's nor
-  the auditor's — keeping meaning, language, level of detail, options and
+- **E8, recipe versus decision** (reported in §9): every test message is
+  rewritten by a model from a third family (neither the generator's nor the auditor's), keeping meaning, language, level of detail, options and
   targets; the same student is evaluated on the rewrites. A ladder that
   survives paraphrase was learned from the decision structure; one that
   collapses was learned from the generator's house style per class. This
@@ -434,7 +414,7 @@ where it matters: mean confidence
 {{stat:e1-base.raw.byClass.clear.meanConfidence}} on clear,
 {{stat:e1-base.raw.byClass.underspecified.meanConfidence}} on
 underspecified, {{stat:e1-base.raw.byClass.ambiguous.meanConfidence}} on
-constructed-ambiguous cases — where its accuracy within the label support
+constructed-ambiguous cases, where its accuracy within the label support
 is only {{stat:e1-base.raw.byClass.ambiguous.accuracy}}. Its mean
 confidence does order the classes, but with a narrow spread, so no
 threshold separates its ambiguous answers from its clear ones. After
@@ -443,14 +423,12 @@ distillation the spread is wide: clear
 underspecified
 {{stat:e1-calibration.temperatureScaled.byClass.underspecified.meanConfidence}},
 ambiguous
-{{stat:e1-calibration.temperatureScaled.byClass.ambiguous.meanConfidence}}
-— near the constructed 0.5 target — with defer mass
+{{stat:e1-calibration.temperatureScaled.byClass.ambiguous.meanConfidence}} (near the constructed 0.5 target), with defer mass
 {{stat:e1-calibration.temperatureScaled.byClass.out_of_scope.meanDeferMass}}
-on out-of-scope. Critically, reduced confidence did not come at the cost
+on out-of-scope. Reduced confidence did not come at the cost
 of accuracy: on ambiguous cases accuracy within the label support *rose*
 from {{stat:e1-base.raw.byClass.ambiguous.accuracy}} to
-{{stat:e1-calibration.temperatureScaled.byClass.ambiguous.accuracy}} — the
-student stopped confidently choosing wrong third options and learned to
+{{stat:e1-calibration.temperatureScaled.byClass.ambiguous.accuracy}}: the student stopped confidently choosing wrong third options and learned to
 divide its belief between the two constructed readings. Mean KL to the
 target distributions falls from {{stat:e1-base.raw.meanKlToTarget}} to
 {{stat:e1-calibration.temperatureScaled.meanKlToTarget}}, with the largest
@@ -462,8 +440,7 @@ objective improves construction-relative fit without improving standard
 calibration on the deterministic subset. These are different quantities,
 and the result is a reminder that the paper's claim is about the former. The temperature fitted on
 validation is {{stat:e1-calibration.temperature}} for this student and
-{{stat:e1-shuffled.temperature}} for the shuffled one (§9, controls) —
-slightly over- and slightly under-confident respectively — and applying
+{{stat:e1-shuffled.temperature}} for the shuffled one (§9, controls), slightly over- and slightly under-confident respectively, and applying
 either barely changes KL (seed variance below quantifies this). In the
 construction-relative sense, then, post-hoc correction changes little for
 the distribution-target student; the hard-label ablation below shows it
@@ -507,12 +484,10 @@ Shuffling changes little overall (mean KL unchanged) and slightly
 improves the ambiguous class, so the first result was not letter or
 position memorisation. It does move the underspecified class: defer mass
 falls and the student routes vague-but-in-area messages to the area
-capability more decisively — the same direction the auditor took (§6),
-and the platform's dispatcher semantics, but further from the 0.5/0.5
-target; we report it rather than tune it away.
+capability more decisively. That is the direction the auditor took (§6) and it matches the platform's dispatcher semantics, but it is further from the 0.5/0.5 target. We report it and do not tune it away.
 
 **E8 passes.** On text rewritten by a third family the ladder holds with
-the same ordering, at a modest and honestly located cost: ambiguous-class
+the same ordering, at a modest cost in two places: ambiguous-class
 accuracy within the label support falls to
 {{stat:e1-paraphrase.temperatureScaled.byClass.ambiguous.accuracy}}
 (from {{stat:e1-shuffled.temperatureScaled.byClass.ambiguous.accuracy}};
@@ -524,9 +499,7 @@ Clear and underspecified accuracy are unchanged (underspecified KL rises
 with confidence, as under shuffling). Part of the
 out-of-scope loss belongs to the rewriter rather than the student: a
 request that matches nothing in the roster can, when rephrased, drift
-toward sounding like something in it. The control rules out one shortcut
-— learning the generator's phrasing of each class — and it is the
-shortcut we consider most likely; it does not exhaust recipe artifacts
+toward sounding like something in it. The control rules out one shortcut, learning the generator's phrasing of each class, and it is the shortcut we consider most likely; it does not exhaust recipe artifacts
 (a cross-family regenerated split, §11, is the thorough version). Without
 it the E1 numbers would not distinguish the two.
 
@@ -586,12 +559,11 @@ uncertainty is destroyed there; its weaker defer mass under hard labels
 ({{stat:bench-v1/qwen15b-fullv2-hard/shuffled.temperatureScaled.byClass.out_of_scope.meanDeferMass}}
 against
 {{stat:bench-v1/qwen15b-fullv2-shuf/shuffled.temperatureScaled.byClass.out_of_scope.meanDeferMass}})
-is a collateral effect — the distribution-target model learns deferral as
+is a collateral effect: the distribution-target model learns deferral as
 a graded behaviour from the underspecified rows and applies it more
 reliably where deferral is the whole answer.
 Third, and reported because it qualifies the headline: on the ambiguous
-class the hard-label model with a *random* tie-break is a strong control
-— accuracy
+class the hard-label model with a *random* tie-break is a strong control: accuracy
 {{stat:bench-v1/qwen15b-fullv2-hard/shuffled.temperatureScaled.byClass.ambiguous.accuracy}},
 confidence
 {{stat:bench-v1/qwen15b-fullv2-hard/shuffled.temperatureScaled.byClass.ambiguous.meanConfidence}}
@@ -620,9 +592,8 @@ holds in every run; clear-class expected calibration error is
 noisiest cell is underspecified defer mass
 ({{stat:bench-v1/seeds-fullv2-shuf.temperatureScaled.byClass.underspecified.meanDeferMass.min}} to
 {{stat:bench-v1/seeds-fullv2-shuf.temperatureScaled.byClass.underspecified.meanDeferMass.max}}). The
-fitted temperature varies more than the metrics do — from
-{{stat:bench-v1/seeds-fullv2-shuf.temperature.min}} to {{stat:bench-v1/seeds-fullv2-shuf.temperature.max}} — and
-applying it moves mean KL by {{stat:bench-v1/seeds-fullv2-shuf.scaledMinusRawMeanKl.mean}} on
+fitted temperature varies more than the metrics do, from
+{{stat:bench-v1/seeds-fullv2-shuf.temperature.min}} to {{stat:bench-v1/seeds-fullv2-shuf.temperature.max}}, and applying it moves mean KL by {{stat:bench-v1/seeds-fullv2-shuf.scaledMinusRawMeanKl.mean}} on
 average (raw is marginally better in two of three runs). The claim we
 make is therefore not that the fitted temperature is 1 but that
 temperature scaling changes construction-relative KL by about a
@@ -776,13 +747,11 @@ run per rung, no intervals.
 
 ## 10. Limitations
 
-The central limitation is the synthetic–real gap: calibration is
+The central limitation is the synthetic-to-real gap: calibration is
 demonstrated against *constructed* uncertainty, and its transfer to live
 traffic is unvalidated until shadow-mode deployment (E5); we make no
 claim about real-traffic calibration here. Construction labels are
-class-level, not instance-level — an individual "ambiguous" message may
-in fact lean toward one reading, which bounds achievable KL — and the
-target family itself is coarse: nothing establishes that underspecified
+class-level, not instance-level: an individual "ambiguous" message may in fact lean toward one reading, which bounds achievable KL. The target family itself is coarse: nothing establishes that underspecified
 requests are best served by exactly 0.5 capability / 0.5 defer, or
 ambiguous ones by exactly 0.5/0.5; E6 is the experiment that would
 replace the fixed family with designed distributions. The auditor,
@@ -817,8 +786,7 @@ own test split, on which a same-family student's advantage, if any, can
 be measured rather than caveated. **E4, injection resistance**:
 adversarial messages instructing the router to pick a specific
 capability. **E5, live shadow agreement**: the platform the student was
-built for can run served students in shadow mode — several students
-score every routed message over the agent's promoted capability roster,
+built for can run served students in shadow mode: several students score every routed message over the agent's promoted capability roster,
 the results are recorded beside what the agent actually did, and
 agreement per student and between students is reported; the same
 harness contract scores a served model on the frozen benchmark, so a
@@ -848,9 +816,7 @@ about it.
 Registry data: PRH open data, CC BY 4.0, attribution Finnish Patent and
 Registration Office; classification data: Statistics Finland, CC BY 4.0.
 Small-company names frequently embed natural persons' names; the world
-sampler is therefore identity-free by construction — it never reads names
-or business identifiers out of register records, only industry class,
-legal form, status and registration year — and generated organizations
+sampler is therefore identity-free by construction: it never reads names or business identifiers out of register records, only industry class, legal form, status and registration year. Generated organizations
 carry fictional names and identifiers. The generator, the auditor and
 the paraphraser are open-weight models run locally; no proprietary model
 API generated, labelled or rewrote any data in this paper.
@@ -858,8 +824,7 @@ API generated, labelled or rewrote any data in this paper.
 ## AI use statement
 
 This study was conducted as a human-directed, agent-executed, and
-machine-verified collaboration — deliberately, as that loop is the paper's
-own subject matter. An AI coding agent implemented the pipeline and drafts
+machine-verified collaboration. That was deliberate, as that loop is the paper's own subject matter. An AI coding agent implemented the pipeline and drafts
 this manuscript; the human author set the research questions, made every
 design decision (data grounding, language policy, model selection, quality
 gates), operates the local training hardware, reviews the results, and
@@ -875,8 +840,7 @@ number the pipeline did not produce.
 The paper is rendered from pipeline outputs, and the build fails if any
 cited number is missing from them. The register stages (pull,
 classification tables, frame statistics, world sampling) run with one
-command and no model. The model stages — enrichment, scenario
-generation, paraphrase, audit, training and evaluation — are one script
+command and no model. The model stages (enrichment, scenario generation, paraphrase, audit, training and evaluation) are one script
 each, need a local OpenAI-compatible endpoint serving the open-weight
 models named in the manifests and a single 24 GB GPU, and write a
 manifest with data hashes and settings. Reproduction from zero is
